@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 GoldeBet Assistant Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #151520;
+            --bg-card: #1a1a2e;
+            --accent-gold: #ffd700;
+            --accent-green: #00ff88;
+            --accent-red: #ff4757;
+            --accent-blue: #3498db;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --border: #2a2a3e;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-gold), #ffaa00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .settings-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .balance-section {
+            text-align: center;
+        }
+
+        .balance-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .balance-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 8px 0;
+            background: linear-gradient(135deg, var(--accent-green), #00cc66);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .roi-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--accent-green);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .roi-badge.negative {
+            background: rgba(255, 71, 87, 0.15);
+            color: var(--accent-red);
+        }
+
+        /* Status Card */
+        .status-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-time {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .status-good {
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--accent-green);
+        }
+
+        .status-warning {
+            background: rgba(255, 193, 7, 0.15);
+            color: #ffc107;
+        }
+
+        .status-bad {
+            background: rgba(255, 71, 87, 0.15);
+            color: var(--accent-red);
+        }
+
+        /* Recommendation Card */
+        .rec-card {
+            background: linear-gradient(135deg, var(--bg-card), #252540);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rec-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-green));
+        }
+
+        .rec-title {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .rec-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            margin-bottom: 4px;
+        }
+
+        .rec-detail {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .rec-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .rec-item {
+            background: var(--bg-secondary);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .rec-item-label {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+        }
+
+        .rec-item-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        /* Action Buttons */
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-gold), #ffaa00);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--accent-red), #cc0033);
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 71, 87, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-secondary);
+        }
+
+        /* Alerts Section */
+        .alerts-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .alerts-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--accent-gold);
+        }
+
+        .alert-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .alert-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .alert-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 24px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        /* History List */
+        .history-list {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .history-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .history-icon.win {
+            background: rgba(0, 255, 136, 0.15);
+        }
+
+        .history-icon.loss {
+            background: rgba(255, 71, 87, 0.15);
+        }
+
+        .history-details h4 {
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .history-details p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .history-amount {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .history-amount.win {
+            color: var(--accent-green);
+        }
+
+        .history-amount.loss {
+            color: var(--accent-red);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.75rem;
+            padding: 8px 16px;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .nav-item.active {
+            color: var(--accent-gold);
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .nav-icon {
+            font-size: 1.3rem;
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mt-16 { margin-top: 16px; }
+        .mb-16 { margin-bottom: 16px; }
+        .hidden { display: none !important; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: slideIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header / Balance -->
+        <div class="header animate-in">
+            <div class="header-top">
+                <div class="logo">🎯 GoldeBet Assistant</div>
+                <button class="settings-btn" onclick="openSettings()">⚙️</button>
+            </div>
+            <div class="balance-section">
+                <div class="balance-label">Bankroll Atual</div>
+                <div class="balance-value" id="balanceDisplay">R$ 0,00</div>
+                <span class="roi-badge" id="roiBadge">ROI: 0%</span>
+            </div>
+        </div>
+
+        <!-- Status Card -->
+        <div class="status-card animate-in">
+            <div class="status-time">
+                <span>⏰</span>
+                <span id="currentTime">--:--</span>
+            </div>
+            <div class="status-indicator status-good" id="statusIndicator">
+                <span>🟢</span>
+                <span id="statusText">FAVORÁVEL</span>
+            </div>
+        </div>
+
+        <!-- Recommendation Card -->
+        <div class="rec-card animate-in">
+            <div class="rec-title">💡 Próxima Aposta Recomendada</div>
+            <div class="rec-value" id="recBetAmount">R$ 0,00</div>
+            <div class="rec-detail" id="recGameType">Aguardando configuração...</div>
+            
+            <div class="rec-grid">
+                <div class="rec-item">
+                    <div class="rec-item-label">Giros Restantes</div>
+                    <div class="rec-item-value" id="spinsRemaining">--</div>
+                </div>
+                <div class="rec-item">
+                    <div class="rec-item-label">Unidade</div>
+                    <div class="rec-item-value" id="unitValue">--</div>
+                </div>
+                <div class="rec-item">
+                    <div class="rec-item-label">Stop Win</div>
+                    <div class="rec-item-value" id="stopWinValue" style="color: var(--accent-green)">--</div>
+                </div>
+                <div class="rec-item">
+                    <div class="rec-item-label">Stop Loss</div>
+                    <div class="rec-item-value" id="stopLossValue" style="color: var(--accent-red)">--</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-grid animate-in">
+            <button class="btn btn-primary" onclick="openBetModal()">
+                🎰 Registrar Giro
+            </button>
+            <button class="btn btn-danger" onclick="stopSession()">
+                🛑 Encerrar
+            </button>
+        </div>
+
+        <!-- Alerts Section -->
+        <div class="alerts-section animate-in" id="alertsSection">
+            <div class="alerts-title">
+                <span>⚠️</span>
+                <span>Alertas do Sistema</span>
+            </div>
+            <div id="alertsList">
+                <div class="alert-item">
+                    <span class="alert-icon">ℹ️</span>
+                    <span>Inicie uma sessão para ver recomendações</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid animate-in">
+            <div class="stat-card">
+                <div class="stat-value" id="winRate">--</div>
+                <div class="stat-label">Win Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalBets">--</div>
+                <div class="stat-label">Total Apostas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="currentStreak">--</div>
+                <div class="stat-label">Sequência</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="profitToday">--</div>
+                <div class="stat-label">Lucro Hoje</div>
+            </div>
+        </div>
+
+        <!-- Recent History -->
+        <div class="animate-in">
+            <h3 style="margin-bottom: 12px; font-size: 1rem;">📋 Histórico Recente</h3>
+            <div class="history-list" id="historyList">
+                <div class="history-item">
+                    <div class="history-info">
+                        <div class="history-icon win">🎰</div>
+                        <div class="history-details">
+                            <h4>Sem dados ainda</h4>
+                            <p>Registre sua primeira aposta</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" onclick="showTab('dashboard')">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showTab('stats')">
+            <span class="nav-icon">📈</span>
+            <span>Estatísticas</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showTab('history')">
+            <span class="nav-icon">📋</span>
+            <span>Histórico</span>
+        </a>
+    </nav>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">⚙️ Configurações</h2>
+                <button class="modal-close" onclick="closeSettings()">×</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Saldo Inicial (R$)</label>
+                <input type="number" class="form-input" id="initialBalance" placeholder="1000">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Percentual por Aposta (%)</label>
+                <input type="number" class="form-input" id="betPercentage" value="1.25" step="0.25">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Stop Loss (% do bankroll)</label>
+                <input type="number" class="form-input" id="stopLossPercent" value="30">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Stop Win (% do bankroll)</label>
+                <input type="number" class="form-input" id="stopWinPercent" value="50">
+            </div>
+            <button class="btn btn-primary" style="width: 100%" onclick="saveSettings()">
+                💾 Salvar Configurações
+            </button>
+        </div>
+    </div>
+
+    <!-- Bet Modal -->
+    <div class="modal" id="betModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">🎰 Registrar Aposta</h2>
+                <button class="modal-close" onclick="closeBetModal()">×</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Tipo de Jogo</label>
+                <select class="form-select" id="gameType">
+                    <option value="slots">🎰 Slots</option>
+                    <option value="crash">✈️ Crash Game</option>
+                    <option value="roleta">🎲 Roleta</option>
+                    <option value="outro">🎯 Outro</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Valor Apostado (R$)</label>
+                <input type="number" class="form-input" id="betAmount" step="0.01">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Resultado (R$)</label>
+                <input type="number" class="form-input" id="resultAmount" step="0.01">
+            </div>
+            <div class="action-grid">
+                <button class="btn btn-danger" onclick="registerLoss()">
+                    ❌ Perda Total
+                </button>
+                <button class="btn btn-primary" onclick="registerWin()">
+                    ✅ Registrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // GOLDBET ASSISTANT - CORE SYSTEM
+        // ============================================
+
+        class BankrollManager {
+            constructor() {
+                this.loadData();
+            }
+
+            loadData() {
+                const data = localStorage.getItem('gba_data');
+                if (data) {
+                    const parsed = JSON.parse(data);
+                    this.balance = parsed.balance || 0;
+                    this.initialBalance = parsed.initialBalance || 0;
+                    this.betPercentage = parsed.betPercentage || 1.25;
+                    this.stopLossPercent = parsed.stopLossPercent || 30;
+                    this.stopWinPercent = parsed.stopWinPercent || 50;
+                    this.history = parsed.history || [];
+                    this.sessionStart = parsed.sessionStart || null;
+                    this.sessionSpins = parsed.sessionSpins || 0;
+                } else {
+                    this.balance = 0;
+                    this.initialBalance = 0;
+                    this.betPercentage = 1.25;
+                    this.stopLossPercent = 30;
+                    this.stopWinPercent = 50;
+                    this.history = [];
+                    this.sessionStart = null;
+                    this.sessionSpins = 0;
+                }
+            }
+
+            saveData() {
+                const data = {
+                    balance: this.balance,
+                    initialBalance: this.initialBalance,
+                    betPercentage: this.betPercentage,
+                    stopLossPercent: this.stopLossPercent,
+                    this.stopWinPercent: this.stopWinPercent,
+                    history: this.history,
+                    sessionStart: this.sessionStart,
+                    sessionSpins: this.sessionSpins
+                };
+                localStorage.setItem('gba_data', JSON.stringify(data));
+            }
+
+            initializeSession(initialAmount) {
+                this.initialBalance = initialAmount;
+                this.balance = initialAmount;
+                this.sessionStart = new Date().toISOString();
+                this.sessionSpins = 0;
+                this.saveData();
+            }
+
+            calculateRecommendedBet() {
+                if (this.balance <= 0) return 0;
+                return (this.balance * this.betPercentage) / 100;
+            }
+
+            calculateUnit() {
+                return this.initialBalance / 100;
+            }
+
+            registerBet(gameType, betAmount, resultAmount) {
+                const profit = resultAmount - betAmount;
+                this.balance += profit;
+                this.sessionSpins++;
+                
+                const bet = {
+                    id: Date.now(),
+                    timestamp: new Date().toISOString(),
+                    gameType,
+                    betAmount,
+                    resultAmount,
+                    profit,
+                    balanceAfter: this.balance
+                };
+                
+                this.history.unshift(bet);
+                if (this.history.length > 1000) this.history.pop();
+                
+                this.saveData();
+                return bet;
+            }
+
+            getStats() {
+                const today = new Date().toDateString();
+                const todayBets = this.history.filter(b => 
+                    new Date(b.timestamp).toDateString() === today
+                );
+                
+                const totalProfit = todayBets.reduce((sum, b) => sum + b.profit, 0);
+                const wins = todayBets.filter(b => b.profit > 0).length;
+                const total = todayBets.length;
+                const winRate = total > 0 ? (wins / total * 100).toFixed(1) : 0;
+                
+                // Calcular sequência atual
+                let currentStreak = 0;
+                for (const bet of this.history) {
+                    if (bet.profit > 0) {
+                        if (currentStreak >= 0) currentStreak++;
+                        else break;
+                    } else {
+                        if (currentStreak <= 0) currentStreak--;
+                        else break;
+                    }
+                }
+                
+                return {
+                    totalBets: this.history.length,
+                    todayBets: total,
+                    winRate,
+                    totalProfit,
+                    currentStreak,
+                    roi: this.initialBalance > 0 ? 
+                        ((this.balance - this.initialBalance) / this.initialBalance * 100).toFixed(1) : 0
+                };
+            }
+
+            getLimits() {
+                const stopLoss = this.initialBalance * (1 - this.stopLossPercent / 100);
+                const stopWin = this.initialBalance * (1 + this.stopWinPercent / 100);
+                return { stopLoss, stopWin };
+            }
+
+            checkAlerts() {
+                const alerts = [];
+                const { stopLoss, stopWin } = this.getLimits();
+                
+                if (this.balance <= stopLoss) {
+                    alerts.push({ type: 'danger', icon: '🚨', message: 'STOP LOSS ATINGIDO! Pare imediatamente!' });
+                } else if (this.balance >= stopWin) {
+                    alerts.push({ type: 'success', icon: '🎯', message: 'STOP WIN ATINGIDO! Considere parar.' });
+                }
+                
+                if (this.balance < this.initialBalance * 0.8) {
+                    alerts.push({ type: 'warning', icon: '⚠️', message: 'Você já perdeu 20% do bankroll' });
+                }
+                
+                // Verificar horário
+                const hour = new Date().getHours();
+                const goodHours = [10, 14, 20, 22, 23];
+                const badHours = [12, 18, 0, 1];
+                
+                if (goodHours.includes(hour)) {
+                    alerts.push({ type: 'info', icon: '🟢', message: 'Horário favorável detectado' });
+                } else if (badHours.includes(hour)) {
+                    alerts.push({ type: 'warning', icon: '🟡', message: 'Horário de pico - maior variância' });
+                }
+                
+                return alerts;
+            }
+
+            getStatus() {
+                const hour = new Date().getHours();
+                const goodHours = [10, 14, 20, 22, 23];
+                
+                if (goodHours.includes(hour)) return { text: 'FAVORÁVEL', class: 'status-good' };
+                if (this.sessionSpins > 50) return { text: 'PAUSA SUGERIDA', class: 'status-warning' };
+                return { text: 'REGULAR', class: 'status-warning' };
+            }
+        }
+
+        // ============================================
+        // UI CONTROLLER
+        // ============================================
+
+        const manager = new BankrollManager();
+
+        function updateDisplay() {
+            // Balance
+            document.getElementById('balanceDisplay').textContent = 
+                `R$ ${manager.balance.toFixed(2).replace('.', ',')}`;
+            
+            // ROI
+            const stats = manager.getStats();
+            const roiBadge = document.getElementById('roiBadge');
+            roiBadge.textContent = `ROI: ${stats.roi > 0 ? '+' : ''}${stats.roi}%`;
+            roiBadge.className = `roi-badge ${parseFloat(stats.roi) < 0 ? 'negative' : ''}`;
+            
+            // Time
+            document.getElementById('currentTime').textContent = 
+                new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            
+            // Status
+            const status = manager.getStatus();
+            document.getElementById('statusIndicator').className = `status-indicator ${status.class}`;
+            document.getElementById('statusText').textContent = status.text;
+            
+            // Recommendations
+            const recBet = manager.calculateRecommendedBet();
+            const unit = manager.calculateUnit();
+            const { stopLoss, stopWin } = manager.getLimits();
+            
+            document.getElementById('recBetAmount').textContent = 
+                recBet > 0 ? `R$ ${recBet.toFixed(2).replace('.', ',')}` : 'R$ 0,00';
+            document.getElementById('recGameType').textContent = 
+                manager.initialBalance > 0 ? 'Slots - Volatilidade Média' : 'Configure seu bankroll';
+            document.getElementById('spinsRemaining').textContent = 
+                Math.max(0, 50 - manager.sessionSpins);
+            document.getElementById('unitValue').textContent = 
+                unit > 0 ? `R$ ${unit.toFixed(2).replace('.', ',')}` : '--';
+            document.getElementById('stopWinValue').textContent = 
+                stopWin > 0 ? `R$ ${stopWin.toFixed(0).replace('.', ',')}` : '--';
+            document.getElementById('stopLossValue').textContent = 
+                stopLoss > 0 ? `R$ ${stopLoss.toFixed(0).replace('.', ',')}` : '--';
+            
+            // Stats
+            document.getElementById('winRate').textContent = `${stats.winRate}%`;
+            document.getElementById('totalBets').textContent = stats.todayBets;
+            document.getElementById('currentStreak').textContent = 
+                stats.currentStreak > 0 ? `+${stats.currentStreak}` : stats.currentStreak;
+            document.getElementById('currentStreak').style.color = 
+                stats.currentStreak >= 0 ? 'var(--accent-green)' : 'var(--accent-red)';
+            document.getElementById('profitToday').textContent = 
+                `${stats.totalProfit >= 0 ? '+' : ''}R$ ${Math.abs(stats.totalProfit).toFixed(0)}`;
+            document.getElementById('profitToday').style.color = 
+                stats.totalProfit >= 0 ? 'var(--accent-green)' : 'var(--accent-red)';
+            
+            // Alerts
+            const alerts = manager.checkAlerts();
+            const alertsList = document.getElementById('alertsList');
+            if (alerts.length === 0) {
+                alertsList.innerHTML = `
+                    <div class="alert-item">
+                        <span class="alert-icon">✅</span>
+                        <span>Nenhum alerta no momento</span>
+                    </div>
+                `;
+            } else {
+                alertsList.innerHTML = alerts.map(a => `
+                    <div class="alert-item">
+                        <span class="alert-icon">${a.icon}</span>
+                        <span>${a.message}</span>
+                    </div>
+                `).join('');
+            }
+            
+            // History
+            updateHistory();
+        }
+
+        function updateHistory() {
+            const historyList = document.getElementById('historyList');
+            const recent = manager.history.slice(0, 5);
+            
+            if (recent.length === 0) {
+                historyList.innerHTML = `
+                    <div class="history-item">
+                        <div class="history-info">
+                            <div class="history-icon win">🎰</div>
+                            <div class="history-details">
+                                <h4>Sem dados ainda</h4>
+                                <p>Registre sua primeira aposta</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            historyList.innerHTML = recent.map(bet => {
+                const isWin = bet.profit > 0;
+                const gameEmoji = {
+                    slots: '🎰',
+                    crash: '✈️',
+                    roleta: '🎲',
+                    outro: '🎯'
+                }[bet.gameType] || '🎰';
+                
+                return `
+                    <div class="history-item">
+                        <div class="history-info">
+                            <div class="history-icon ${isWin ? 'win' : 'loss'}">${gameEmoji}</div>
+                            <div class="history-details">
+                                <h4>${bet.gameType.toUpperCase()}</h4>
+                                <p>${new Date(bet.timestamp).toLocaleTimeString('pt-BR')}</p>
+                            </div>
+                        </div>
+                        <div class="history-amount ${isWin ? 'win' : 'loss'}">
+                            ${isWin ? '+' : ''}R$ ${bet.profit.toFixed(2).replace('.', ',')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============================================
+        // MODAL FUNCTIONS
+        // ============================================
+
+        function openSettings() {
+            document.getElementById('initialBalance').value = manager.initialBalance || '';
+            document.getElementById('betPercentage').value = manager.betPercentage;
+            document.getElementById('stopLossPercent').value = manager.stopLossPercent;
+            document.getElementById('stopWinPercent').value = manager.stopWinPercent;
+            document.getElementById('settingsModal').classList.add('active');
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.remove('active');
+        }
+
+        function saveSettings() {
+            const initial = parseFloat(document.getElementById('initialBalance').value);
+            if (initial > 0) {
+                manager.initializeSession(initial);
+            }
+            manager.betPercentage = parseFloat(document.getElementById('betPercentage').value);
+            manager.stopLossPercent = parseFloat(document.getElementById('stopLossPercent').value);
+            manager.stopWinPercent = parseFloat(document.getElementById('stopWinPercent').value);
+            manager.saveData();
+            closeSettings();
+            updateDisplay();
+        }
+
+        function openBetModal() {
+            const recBet = manager.calculateRecommendedBet();
+            document.getElementById('betAmount').value = recBet > 0 ? recBet.toFixed(2) : '';
+            document.getElementById('resultAmount').value = '';
+            document.getElementById('betModal').classList.add('active');
+        }
+
+        function closeBetModal() {
+            document.getElementById('betModal').classList.remove('active');
+        }
+
+        function registerLoss() {
+            const bet = parseFloat(document.getElementById('betAmount').value) || 0;
+            const gameType = document.getElementById('gameType').value;
+            if (bet > 0) {
+                manager.registerBet(gameType, bet, 0);
+                closeBetModal();
+                updateDisplay();
+            }
+        }
+
+        function registerWin() {
+            const bet = parseFloat(document.getElementById('betAmount').value) || 0;
+            const result = parseFloat(document.getElementById('resultAmount').value) || 0;
+            const gameType = document.getElementById('gameType').value;
+            if (bet > 0) {
+                manager.registerBet(gameType, bet, result);
+                closeBetModal();
+                updateDisplay();
+            }
+        }
+
+        function stopSession() {
+            if (confirm('Deseja encerrar a sessão atual?')) {
+                const stats = manager.getStats();
+                const profit = manager.balance - manager.initialBalance;
+                alert(`📊 RESUMO DA SESSÃO\n\n` +
+                      `Bankroll inicial: R$ ${manager.initialBalance.toFixed(2)}\n` +
+                      `Bankroll final: R$ ${manager.balance.toFixed(2)}\n` +
+                      `Lucro/Prejuízo: R$ ${profit.toFixed(2)}\n` +
+                      `Giros realizados: ${manager.sessionSpins}\n` +
+                      `Win Rate: ${stats.winRate}%`);
+                
+                manager.sessionSpins = 0;
+                manager.sessionStart = null;
+                manager.saveData();
+                updateDisplay();
+            }
+        }
+
+        function showTab(tab) {
+            // Simplified - in full version would switch views
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            event.target.closest('.nav-item').classList.add('active');
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+
+        setInterval(updateDisplay, 1000);
+        updateDisplay();
+
+        // Auto-open settings if first time
+        if (manager.initialBalance === 0) {
+            setTimeout(openSettings, 500);
+        }
+    </script>
+</body>
+</html>
